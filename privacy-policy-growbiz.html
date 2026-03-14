@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kebijakan Privasi – GROWBIZ ID</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #6B7280;
+      --accent: #111827;
+      --accent-light: #F3F4F6;
+      --border: #E5E7EB;
+      --bg: #FAFAFA;
+      --white: #FFFFFF;
+      --radius: 12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 64px;
+    }
+    .logo-mark {
+      width: 36px; height: 36px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .logo-mark svg { width: 20px; height: 20px; fill: white; }
+    .brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 24px 48px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(28px, 5vw, 42px);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      max-width: 560px;
+      margin: 0 auto 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .hero .meta {
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero .meta span { display: flex; align-items: center; gap: 6px; }
+    .hero .meta svg { width: 14px; height: 14px; stroke: var(--muted); fill: none; }
+
+    /* ── Layout ── */
+    main {
+      max-width: 760px;
+      margin: 48px auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 48px;
+    }
+    .toc h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 16px;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+    .toc ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc li a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      transition: opacity 0.15s;
+    }
+    .toc li a:hover { opacity: 0.7; text-decoration: underline; }
+
+    /* ── Sections ── */
+    .section {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 36px;
+      margin-bottom: 20px;
+      scroll-margin-top: 80px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      background: var(--accent);
+      color: white;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .section p {
+      color: #374151;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    .section p:last-child { margin-bottom: 0; }
+
+    .section ul, .section ol {
+      padding-left: 20px;
+      color: #374151;
+      font-size: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .highlight-box {
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    /* ── Contact card ── */
+    .contact-card {
+      background: var(--ink);
+      border-radius: var(--radius);
+      padding: 36px;
+      color: white;
+      margin-top: 40px;
+      text-align: center;
+    }
+    .contact-card h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .contact-card p { color: #9CA3AF; font-size: 14px; margin-bottom: 24px; }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .contact-link:hover { background: rgba(255,255,255,0.15); }
+    .contact-link svg { width: 16px; height: 16px; stroke: currentColor; fill: none; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 24px 20px; }
+      .toc { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <div class="logo-mark">
+      <span style="font-family:'DM Serif Display',serif;font-size:18px;color:white;font-weight:700;line-height:1;">G</span>
+    </div>
+    <span class="brand">GROWBIZ ID</span>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-badge">Legal Document</div>
+  <h1>Kebijakan Privasi</h1>
+  <p>Kami berkomitmen menjaga dan melindungi data pribadi Anda dengan penuh tanggung jawab.</p>
+  <div class="meta">
+    <span>
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Berlaku sejak: 14 Maret 2026
+    </span>
+    <span>
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      Terakhir diperbarui: 14 Maret 2026
+    </span>
+  </div>
+</div>
+
+<main>
+
+  <!-- TOC -->
+  <div class="toc">
+    <h2>Daftar Isi</h2>
+    <ol>
+      <li><a href="#s1">Informasi yang Kami Kumpulkan</a></li>
+      <li><a href="#s2">Tujuan Penggunaan Data</a></li>
+      <li><a href="#s3">Dasar Hukum Pemrosesan Data</a></li>
+      <li><a href="#s4">Keamanan Data Anda</a></li>
+      <li><a href="#s5">Berbagi Data dengan Pihak Ketiga</a></li>
+      <li><a href="#s6">Retensi Data</a></li>
+      <li><a href="#s7">Hak-Hak Anda</a></li>
+      <li><a href="#s8">Cookie & Teknologi Pelacakan</a></li>
+      <li><a href="#s9">Perubahan Kebijakan</a></li>
+      <li><a href="#s10">Hubungi Kami</a></li>
+    </ol>
+  </div>
+
+  <!-- Section 1 -->
+  <div class="section" id="s1">
+    <div class="section-num">1</div>
+    <h2>Informasi yang Kami Kumpulkan</h2>
+    <p>GROWBIZ ID mengumpulkan informasi pribadi yang Anda berikan secara sukarela melalui formulir iklan (Lead Ads) di platform Meta (Facebook & Instagram), antara lain:</p>
+    <ul>
+      <li><strong>Nama lengkap</strong> – untuk keperluan identifikasi dan komunikasi personal</li>
+      <li><strong>Alamat email</strong> – untuk pengiriman informasi, penawaran, dan konten edukasi</li>
+    </ul>
+    <div class="highlight-box">
+      Kami hanya mengumpulkan data yang benar-benar diperlukan untuk memberikan layanan terbaik kepada Anda. Kami tidak mengumpulkan data sensitif seperti nomor KTP, data keuangan, atau informasi kesehatan.
+    </div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section" id="s2">
+    <div class="section-num">2</div>
+    <h2>Tujuan Penggunaan Data</h2>
+    <p>Data yang Anda berikan digunakan untuk tujuan-tujuan berikut:</p>
+    <ul>
+      <li>Menghubungi Anda melalui email terkait produk dan layanan GROWBIZ ID</li>
+      <li>Memberikan informasi, penawaran, atau konten edukasi yang relevan</li>
+      <li>Memproses permintaan, pertanyaan, atau konsultasi yang Anda ajukan</li>
+      <li>Meningkatkan kualitas layanan dan pengalaman pengguna</li>
+      <li>Mematuhi kewajiban hukum yang berlaku di Indonesia</li>
+    </ul>
+    <p>Kami tidak akan menggunakan data Anda untuk tujuan lain di luar yang disebutkan tanpa persetujuan terlebih dahulu.</p>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section" id="s3">
+    <div class="section-num">3</div>
+    <h2>Dasar Hukum Pemrosesan Data</h2>
+    <p>Pemrosesan data pribadi Anda dilakukan berdasarkan:</p>
+    <ul>
+      <li><strong>Persetujuan (Consent)</strong> – Anda secara aktif mengisi dan mengirimkan formulir iklan kami</li>
+      <li><strong>Kepentingan sah (Legitimate Interest)</strong> – untuk memberikan layanan bisnis yang relevan</li>
+      <li><strong>Kewajiban hukum</strong> – sesuai dengan ketentuan Undang-Undang Perlindungan Data Pribadi (UU PDP) No. 27 Tahun 2022</li>
+    </ul>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="section" id="s4">
+    <div class="section-num">4</div>
+    <h2>Keamanan Data Anda</h2>
+    <p>GROWBIZ ID menerapkan langkah-langkah teknis dan organisasi yang wajar untuk melindungi data pribadi Anda dari akses tidak sah, pengungkapan, pengubahan, atau penghapusan, termasuk:</p>
+    <ul>
+      <li>Pembatasan akses data hanya kepada tim yang berwenang</li>
+      <li>Penggunaan platform dan alat komunikasi yang terenkripsi</li>
+      <li>Tidak menyimpan data secara terbuka di luar sistem yang aman</li>
+    </ul>
+    <p>Meskipun demikian, tidak ada sistem keamanan yang 100% sempurna. Kami mendorong Anda untuk selalu berhati-hati dalam berbagi informasi pribadi secara online.</p>
+  </div>
+
+  <!-- Section 5 -->
+  <div class="section" id="s5">
+    <div class="section-num">5</div>
+    <h2>Berbagi Data dengan Pihak Ketiga</h2>
+    <p>GROWBIZ ID <strong>tidak menjual</strong> data pribadi Anda kepada pihak ketiga. Data dapat dibagikan hanya dalam kondisi berikut:</p>
+    <ul>
+      <li><strong>Platform Meta</strong> – sebagai penyedia layanan iklan tempat formulir ini ditampilkan</li>
+      <li><strong>Penyedia layanan teknis</strong> – yang membantu operasional bisnis kami (misal: CRM, email marketing), dengan kewajiban menjaga kerahasiaan data</li>
+      <li><strong>Kewajiban hukum</strong> – jika diwajibkan oleh otoritas yang berwenang sesuai peraturan perundang-undangan</li>
+    </ul>
+    <p>Setiap mitra pihak ketiga yang kami gunakan wajib mematuhi standar perlindungan data yang setara.</p>
+  </div>
+
+  <!-- Section 6 -->
+  <div class="section" id="s6">
+    <div class="section-num">6</div>
+    <h2>Retensi Data</h2>
+    <p>Kami menyimpan data pribadi Anda selama diperlukan untuk memenuhi tujuan yang dijelaskan dalam kebijakan ini, atau sesuai dengan persyaratan hukum yang berlaku.</p>
+    <p>Jika Anda meminta penghapusan data, kami akan memprosesnya dalam waktu <strong>14 hari kerja</strong>, kecuali terdapat kewajiban hukum yang mengharuskan kami menyimpannya lebih lama.</p>
+  </div>
+
+  <!-- Section 7 -->
+  <div class="section" id="s7">
+    <div class="section-num">7</div>
+    <h2>Hak-Hak Anda</h2>
+    <p>Sebagai subjek data, Anda memiliki hak-hak berikut sesuai UU PDP:</p>
+    <ul>
+      <li><strong>Hak akses</strong> – mengetahui data apa yang kami simpan tentang Anda</li>
+      <li><strong>Hak koreksi</strong> – memperbarui data yang tidak akurat atau tidak lengkap</li>
+      <li><strong>Hak penghapusan</strong> – meminta kami menghapus data Anda</li>
+      <li><strong>Hak penarikan persetujuan</strong> – mencabut persetujuan Anda sewaktu-waktu</li>
+      <li><strong>Hak portabilitas data</strong> – mendapatkan salinan data Anda dalam format yang mudah dibaca</li>
+    </ul>
+    <p>Untuk menggunakan hak-hak di atas, silakan hubungi kami melalui informasi kontak yang tersedia di bawah.</p>
+  </div>
+
+  <!-- Section 8 -->
+  <div class="section" id="s8">
+    <div class="section-num">8</div>
+    <h2>Cookie & Teknologi Pelacakan</h2>
+    <p>Formulir Lead Ads kami dijalankan di platform Meta dan tunduk pada kebijakan cookie Meta. Kami sendiri tidak secara langsung menempatkan cookie di perangkat Anda melalui formulir tersebut.</p>
+    <p>Untuk informasi lebih lanjut tentang bagaimana Meta menggunakan data Anda, silakan kunjungi <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener" style="color: var(--ink); text-decoration: underline;">Kebijakan Privasi Meta</a>.</p>
+  </div>
+
+  <!-- Section 9 -->
+  <div class="section" id="s9">
+    <div class="section-num">9</div>
+    <h2>Perubahan Kebijakan</h2>
+    <p>GROWBIZ ID dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu untuk mencerminkan perubahan layanan, praktik bisnis, atau ketentuan hukum yang berlaku.</p>
+    <p>Setiap perubahan akan ditandai dengan memperbarui tanggal "Terakhir diperbarui" di bagian atas halaman ini. Kami mendorong Anda untuk meninjau halaman ini secara berkala.</p>
+    <p>Penggunaan layanan kami setelah perubahan kebijakan dipublikasikan dianggap sebagai persetujuan Anda terhadap kebijakan yang telah diperbarui.</p>
+  </div>
+
+  <!-- Section 10 -->
+  <div class="section" id="s10">
+    <div class="section-num">10</div>
+    <h2>Hubungi Kami</h2>
+    <p>Jika Anda memiliki pertanyaan, kekhawatiran, atau ingin menggunakan hak-hak Anda terkait data pribadi, jangan ragu untuk menghubungi kami:</p>
+    <ul>
+      <li><strong>Nama perusahaan:</strong> GROWBIZ ID</li>
+      <li><strong>Email:</strong> hi@growbiz.id</li>
+      <li><strong>Domisili:</strong> Jakarta, Indonesia</li>
+    </ul>
+  </div>
+
+  <!-- Contact Card -->
+  <div class="contact-card">
+    <h2>Ada pertanyaan?</h2>
+    <p>Tim GROWBIZ ID siap membantu Anda terkait data pribadi dan layanan kami.</p>
+    <div class="contact-links">
+      <a href="mailto:hi@growbiz.id" class="contact-link">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        hi@growbiz.id
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  &copy; 2026 GROWBIZ ID. Dokumen ini dibuat untuk keperluan kepatuhan Meta Lead Ads.
+</footer>
+
+</body>
+</html>
